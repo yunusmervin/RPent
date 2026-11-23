@@ -41,21 +41,45 @@ jobs:
       - name: Generate coverage report
         run: coverage report -m
 
+  memory-kernel:
+    name: Memory Kernel contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+      - name: Run independent kernel contracts
+        working-directory: memory-kernel
+        run: uv run pytest tests/ -q
+      - name: Verify kernel dependency direction
+        working-directory: memory-kernel
+        run: |
+          if grep -r -E '(from|import)[[:space:]]+rpent' memory_kernel; then
+            echo "::error::memory-kernel must not import RPent"
+            exit 1
+          fi
+
   # Single stable status check for branch rulesets: the matrix job above reports
   # one check per Python version (test (3.10), ...), which a ruleset cannot match
   # against a single required check.
   unittest:
     name: unittest
     if: always()
-    needs: [test]
+    needs: [test, memory-kernel]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Require all matrix legs to pass
         run: |
-          result='${{ needs.test.result }}'
-          echo "matrix result: $result"
-          case "$result" in
-            success|skipped) exit 0 ;;
-            *) echo "::error::unit test matrix did not succeed ($result)"; exit 1 ;;
-          esac
+          test_result='${{ needs.test.result }}'
+          kernel_result='${{ needs.memory-kernel.result }}'
+          echo "matrix result: $test_result; memory-kernel result: $kernel_result"
+          for result in "$test_result" "$kernel_result"; do
+            case "$result" in
+              success|skipped) ;;
+              *) echo "::error::required unit test job did not succeed ($result)"; exit 1 ;;
+            esac
+          done

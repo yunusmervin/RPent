@@ -293,6 +293,9 @@ exclude = ["tests*", "docs*", "examples*", "docker*"]
 "rpent.dashboard" = ["*.html", "static/*.css", "static/*.js"]
 "robots.yam" = ["config/*.yaml", "config/*.json", "guides/*.md"]
 
+[tool.rpent.memory-kernel]
+minimum-version = "0.1.0"
+
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib"]
 filterwarnings = ["ignore"]
