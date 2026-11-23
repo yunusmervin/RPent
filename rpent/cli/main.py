@@ -53,7 +53,7 @@ from rpent.dashboard.events import (
     NullDashboardEventSink,
     RunStartedEvent,
 )
-from rpent.episode.hook import record_episode
+from rpent.episode.mcp_hook import record_episode_via_mcp as record_episode
 from rpent.evaluation import RunFinalizationContext
 from rpent.memory import MemoryBackend
 from rpent.planner.base import (
@@ -245,7 +245,7 @@ def _build_argparser() -> argparse.ArgumentParser:
     ap.add_argument(
         "--record-episodes",
         action="store_true",
-        help="Record canonical episode JSON and key frames in AGFS. "
+        help="Record canonical episode JSON and key frames through MEMORY_MCP_URL. "
         "Requires --explore, which enables recording automatically.",
     )
     ap.add_argument(
@@ -972,9 +972,6 @@ def main() -> int:
                 elapsed_s=elapsed,
                 memory_version=prompt_vars.get("memory_version"),
                 environment_success=environment_success,
-                allow_read_only_write=getattr(args, "record_episodes", False),
-                embedding_client=runtime_kwargs.get("embedding_client"),
-                milvus_uri=getattr(args, "milvus_uri", None),
             )
 
         return 1 if agent_error else 0
