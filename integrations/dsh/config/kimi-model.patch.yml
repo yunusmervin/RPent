@@ -1,0 +1,30 @@
+- id: agent-default-model
+  config:
+    provider: kimi-coding
+    model: kimi-for-coding
+
+- id: llm-deepseek
+  disabled: true
+
+- id: llm-pi-ai
+  config:
+    providers:
+      kimi-coding:
+        apiKeyEnv: KIMI_API_KEY
+        api: openai-completions
+        baseURL: https://api.kimi.com/coding/v1
+        compat:
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+        models:
+          - id: kimi-for-coding
+            contextWindow: 262144
+            maxTokens: 8192
+
+- id: agent-loop
+  config:
+    agents:
+      - id: main
+        provider: kimi-coding
+        model: kimi-for-coding
+        cwd: !!js process.cwd()

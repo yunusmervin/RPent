@@ -1,0 +1,12 @@
+- insert:
+    - id: memory-kernel-local
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: memory
+        transport: streamable-http
+        url: !!js process.env.MEMORY_MCP_URL || 'http://127.0.0.1:8765/mcp'
+        headers:
+          Authorization: !!js '`Bearer ${process.env.MEMORY_MCP_TOKEN}`'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 300000
+        failOnStartupError: true

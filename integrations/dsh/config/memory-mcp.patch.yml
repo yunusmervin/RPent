@@ -1,0 +1,11 @@
+- id: mcp-manager
+  config:
+    servers:
+      memory:
+        transport: streamable-http
+        url: !!js process.env.MEMORY_MCP_URL || 'http://127.0.0.1:8765/mcp'
+        headers:
+          Authorization: Bearer ${credential:MEMORY_MCP_TOKEN}
+        enabled: true
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 300000

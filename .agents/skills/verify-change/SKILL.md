@@ -5,16 +5,16 @@ description: Select and run existing RPent checks for a code, documentation, dep
 
 # Verify a change
 
-Read [CONTRIBUTING.md](../../../CONTRIBUTING.md),
-[tests/README.md](../../../tests/README.md), and the affected CI workflow. Use
+Read [CONTRIBUTING.md](../../../embodiment/rpent/CONTRIBUTING.md),
+[tests/README.md](../../../embodiment/rpent/tests/README.md), and the affected CI workflow. Use
 their current commands and prerequisites; reuse existing runners and fixtures.
 
 ## Select checks
 
 - Identify changed behavior and its callers before selecting tests. Use focused
   cases during development, then the required repository checks before a PR.
-- Core Python changes use `tests/unit_tests/rpent/`; robot adapters use
-  `tests/unit_tests/robots/`. Unit tests run offline on CPU. Add or extend tests
+- Core Python changes use `embodiment/rpent/tests/unit_tests/rpent/`; robot adapters use
+  `embodiment/rpent/tests/unit_tests/robots/`. Unit tests run offline on CPU. Add or extend tests
   for observable new behavior or a concrete regression, rather than mirroring
   implementation details or creating a parallel test framework.
 - Documentation changes use [docs-check](../docs-check/SKILL.md). Dependency,
@@ -31,7 +31,7 @@ run from the repository root:
 
 ```bash
 pre-commit run --all-files
-pytest tests/unit_tests -v
+cd embodiment/rpent && pytest tests/unit_tests -v
 ```
 
 Inspect any files changed by hooks and rerun affected checks. The
@@ -40,7 +40,7 @@ Python matrix and additional Flywheel dependencies; one local environment does
 not cover that matrix. Do not install every robot extra for an unrelated change.
 
 For the supported GPU suites, follow the environment setup in the test guide
-and call [the existing runner](../../../tests/e2e_tests/run_gpu_suite.sh):
+and call [the existing runner](../../../embodiment/rpent/tests/e2e_tests/run_gpu_suite.sh):
 
 ```bash
 bash tests/e2e_tests/run_gpu_suite.sh \

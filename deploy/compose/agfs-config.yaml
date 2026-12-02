@@ -1,0 +1,25 @@
+server:
+  address: 0.0.0.0:8080
+  log_level: info
+plugins:
+  localfs:
+    - name: corpus-libero
+      enabled: true
+      path: /corpus/libero
+      config:
+        local_dir: /data/corpus/libero
+    - name: frames
+      enabled: true
+      path: /frames
+      config:
+        local_dir: /data/corpus/libero/_internal/agfs/frames
+    - name: episodes
+      enabled: true
+      path: /episodes
+      config:
+        local_dir: /data/corpus/libero/_internal/agfs/episodes
+    - name: dsh-sessions
+      enabled: true
+      path: /dsh-sessions
+      config:
+        local_dir: /data/corpus/libero/_internal/agfs/dsh-sessions

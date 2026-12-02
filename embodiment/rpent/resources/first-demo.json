@@ -1,0 +1,6 @@
+{
+  "runtime_python": "/home/mawenlong/code/RPent_Native/.venv/bin/python",
+  "pi05_checkpoint": "checkpoints/RLinf-Pi05-LIBERO-130-fullshot-SFT",
+  "sam3_checkpoint": "checkpoints/sam3/sam3.pt",
+  "libero_pro_assets": "/home/mawenlong/liberopro-assets"
+}

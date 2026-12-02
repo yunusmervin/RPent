@@ -143,8 +143,8 @@ def _run(args: argparse.Namespace, paths: dict[str, Path], output: Path) -> int:
     logger = get_logger("libero_demo")
     env = os.environ.copy()
     env.update(
-        PYTHONPATH=str(ROOT),
-        RPENT_REPO_ROOT=str(ROOT),
+        PYTHONPATH=str(ROOT / "embodiment" / "rpent"),
+        RPENT_REPO_ROOT=str(ROOT / "embodiment" / "rpent"),
         PYTHONDONTWRITEBYTECODE="1",
         OMP_NUM_THREADS=str(args.cpu_threads),
         MKL_NUM_THREADS=str(args.cpu_threads),
@@ -354,7 +354,7 @@ def main() -> int:
     """Validate local paths and own the demo's three HTTP service processes."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--config", type=Path, default=ROOT / "resources/first-demo.json"
+        "--config", type=Path, default=ROOT / "embodiment" / "rpent" / "resources" / "first-demo.json"
     )
     parser.add_argument(
         "--runtime-python", help="Override runtime_python in the local JSON config"

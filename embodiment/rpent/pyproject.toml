@@ -304,6 +304,7 @@ timeout = 60
 
 [tool.ruff]
 line-length = 88
+extend-exclude = ["resources", "build", "dist", "models"]
 indent-width = 4
 target-version = "py311"
 

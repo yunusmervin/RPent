@@ -1,0 +1,28 @@
+release: memory-platform 0.1.0
+
+components:
+  memory-kernel: 0.2.0
+  mcp-contract: 0.2.0
+  rpent: 0.1.0
+  dsh-integration: 0.1.0
+  deployment: 0.1.0
+
+embedding:
+  model: Qwen3-VL-Embedding-2B@2026.10
+  dimensions: 1536
+  process: independent
+  weight: external
+
+compatibility:
+  memory-kernel-minimum: 0.2.0
+  mcp-transport: streamable-http
+  memory-version-default: prod-v1
+  robot-default: dsh
+
+release-rules:
+  canonical-source: Markdown and JSON/JSONL under the robot memory root
+  derived-indexes-rebuildable: true
+  evaluation-writes-disabled: true
+  no-runtime-import-rpent: true
+  no-runtime-import-memory-kernel: true
+  no-mock-embedding-for-acceptance: true

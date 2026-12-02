@@ -1,0 +1,25 @@
+server:
+  address: __AGFS_ADDRESS__
+  log_level: info
+plugins:
+  localfs:
+    - name: __ROBOT_NAME__
+      enabled: true
+      path: __ROBOT_MOUNT__
+      config:
+        local_dir: __CORPUS_ROOT__
+    - name: frames
+      enabled: true
+      path: /frames
+      config:
+        local_dir: __FRAMES_ROOT__
+    - name: episodes
+      enabled: true
+      path: /episodes
+      config:
+        local_dir: __EPISODES_ROOT__
+    - name: dsh-sessions
+      enabled: true
+      path: /dsh-sessions
+      config:
+        local_dir: __DSH_SESSIONS_ROOT__

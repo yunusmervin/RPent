@@ -11,6 +11,6 @@
 # limitations under the License.
 
 set -euo pipefail
-repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../embodiment/rpent" && pwd)"
 export PYTHONPATH="${repo_root}${PYTHONPATH:+:${PYTHONPATH}}"
 exec "${RPENT_PYTHON:-python3}" -m rpent.memory.replay "$@"

@@ -19,11 +19,11 @@
 1. 动手前先读：`docs/memory-redesign.md` 与对应 `tasks/T<n>.md`。
 2. 改任何记忆行为前，先跑基线确认全绿：
    ```bash
-   pytest tests/unit_tests/ -q
+   cd embodiment/rpent && pytest tests/unit_tests/ -q
    ```
 3. 完成后必须跑验收命令并在总结中**逐条报告**结果（通过/失败 + 关键输出摘要）：
    ```bash
-   pytest tests/unit_tests/ -q
+   cd embodiment/rpent && pytest tests/unit_tests/ -q
    pytest tests/unit_tests/ -k "memory or episode" -q
    ruff check .
    ```
@@ -32,16 +32,28 @@
 
 ## 目录地图
 
+MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过 MCP
+使用记忆。当前目录按迁移阶段维护，目标边界以
+`docs/architecture/component-map.md` 为准。
+
 | 路径 | 作用 |
 |---|---|
-| `rpent/memory/` | 记忆核心：manager（合并/索引/同步）、loading、source、model |
-| `rpent/tools/` | 工具基类（base.py）、工具集（toolkit.py）、通用工具（common.py） |
-| `rpent/planner/` | 规划器：base / claude_code / codex / api_loop / flash |
-| `rpent/robots/` | 机器人框架基类与共享组件（components/） |
-| `robots/<name>/` | 机器人插件：robot_spec / tools / prompts / memory / flash |
-| `tests/unit_tests/` | 单元测试，含 memory contract 测试 |
+| `memory-kernel/` | 独立记忆组件：MCP、canonical、索引、embedding、冻结与部署配置 |
+| `embodiment/rpent/rpent/` | RPent 本体 Python 包 |
+| `embodiment/rpent/robots/` | 机器人插件与提示词 |
+| `integrations/dsh/` | DSH patch、writer 与远程联调 |
+| `contracts/` | `memory_kernel/contracts` 的镜像；版本化 MCP/JSON 契约，不产生运行时依赖 |
+| `deploy/` | Compose、本地进程、模型挂载和发布打包 |
+| `third_party/` | AGFS、musl、uv 二进制及许可证 |
+| `embodiment/rpent/rpent/tools/` | 工具基类（base.py）、工具集（toolkit.py）、通用工具（common.py） |
+| `embodiment/rpent/rpent/planner/` | 规划器：base / claude_code / codex / api_loop / flash |
+| `embodiment/rpent/rpent/robots/` | 机器人框架基类与共享组件（components/） |
+| `embodiment/rpent/tests/unit_tests/` | 单元测试，含 memory contract 测试 |
+| `embodiment/rpent/docs/` | RPent Sphinx 文档与组件使用指南 |
+| `tests/e2e/` | 跨组件与双路径验收（目标目录） |
 | `docs/memory-redesign.md` | 多模态记忆重构总体设计（本项目的单一事实来源） |
-| `tasks/` | T0–T8 任务卡 |
+| `docs/architecture/component-map.md` | 组件映射、生成物排除和迁移边界 |
+| `tasks/` | T0–T21 任务卡 |
 
 ## 禁止事项
 

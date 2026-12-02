@@ -33,7 +33,10 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPOSE = ROOT / "deploy" / "docker-compose.yml"
+RPENT = ROOT / "embodiment" / "rpent"
+COMPOSE = ROOT / "deploy" / "compose" / "docker-compose.yml"
+if str(RPENT) not in sys.path:
+    sys.path.insert(0, str(RPENT))
 UTC = timezone.utc
 VERSION = "e2e"
 READER_TOKEN = "e2e-reader-secret"
@@ -401,7 +404,9 @@ def _local_e2e(timeout_s: float) -> int:
         _prepare_local_corpus(root)
         env = os.environ.copy()
         env.update(
-            PYTHONPATH=os.pathsep.join((str(ROOT / "memory-kernel"), str(ROOT))),
+            PYTHONPATH=os.pathsep.join(
+                (str(ROOT / "memory-kernel"), str(RPENT))
+            ),
             MEMORY_MCP_TOKENS=f"reader:{READER_TOKEN},admin:{ADMIN_TOKEN}",
             MEMORY_MCP_READ_ONLY="0",
         )

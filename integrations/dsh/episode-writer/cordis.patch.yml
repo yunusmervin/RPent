@@ -1,0 +1,3 @@
+- insert:
+    - id: episode-writer
+      name: /absolute/path/to/integrations/dsh/episode-writer/src/index.ts

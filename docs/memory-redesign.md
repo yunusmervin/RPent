@@ -413,6 +413,59 @@ compose 服务栈（kernel） ←MCP→ RPent（LIBERO demo / mock 任务，写�
 正路径断言：RPent 收尾后 episode 入库可查；DSH 侧检索命中并回链成功。
 负路径断言：只读模式写被拒；对冻结版本写入被拒（T7 properties 二次拦截）。
 
+### 5.11 DSH 会话 JSON 独立记忆（2026-11-24 追加）
+
+DSH 普通会话产物不是 Episode，不复用 Episode schema、`assets.first_frame`、`episodes__*` collection 或 `global/` 目录。它在同一机器人记忆边界内使用独立三件套：
+
+| 组件 | 约定 |
+| --- | --- |
+| canonical JSON | `_internal/agfs/dsh-sessions/<memory_version>/<session_id>/<turn>.json` |
+| AGFS URI | `agfs://dsh-sessions/<memory_version>/<session_id>/<turn>.json` |
+| Milvus | `dsh_sessions__<memory_version>`，partition_key=robot |
+
+DSH Session schema 至少包含 `session_id`、`turn`、`robot`、`memory_version`、`embedding_model`、`created_at`、`summary`、`payload`、`memory_ids`。`summary` 用于语义检索，`payload` 保留普通会话 JSON 对象。
+
+MCP 工具面新增：
+
+| 工具 | 类型 | 说明 |
+| --- | --- | --- |
+| record_dsh_session | 写（admin） | 校验并原子写 canonical JSON，随后幂等 upsert；同键不同内容拒绝 |
+| search_dsh_sessions | 只读 | summary 语义检索，支持 session_id 过滤与 top_k，只返回摘要和 URI |
+| read_dsh_session | 只读 | 按 session_id + turn 回读完整 JSON |
+
+现有 `record_episode` / `search_episodes` 签名不变。`rebuild_index` 同时重建 DSH Session 索引；冻结版本同时冻结 canonical 目录和 collection。写入继续受 admin、全局只读和版本冻结三层约束。部署验收必须走真实 HTTP+MCP 和真实 embedding，不允许用模拟传输或 mock embedding 代替。
+
+### 5.12 MemoryPlatform 组件化与狗端本地记忆（2026-11-26 追加）
+
+仓库演进为中立 `MemoryPlatform/` 组件仓库：`memory-kernel` 独立构建，`embodiment/rpent` 与 `integrations/dsh` 仅通过 MCP 使用记忆，`contracts` 只保存版本化协议，`deploy` 负责 Compose、本地进程与发布件。组件之间不形成源码级运行时依赖，历史 T0–T15 卡片不改写，T16–T20 负责迁移和验收。
+
+狗端采用“轻量实例＋本地调用”而非进程内依赖：
+
+```javascript
+RPent → loopback MCP → memory-mcp-server → 本地 canonical / Milvus Lite
+                              ↑
+                    memory-embedding-server
+```
+
+- memory-kernel 与 embedding 都是独立进程，RPent 不 import kernel 或模型权重代码；本地 MCP 不等于访问远端 DSH。
+- 狗端需要离线语义检索时，**必须配置本地 Qwen embedding**；没有本地 embedding 只能降级到 `memory_grep`、任务卡或 Flash，不得宣称语义检索可用。
+- 狗端保留热数据窗口、LocalFS、outbox 与冻结快照；DSH 负责 merge、全量索引和快照发布。联网后 outbox 上行、快照下行。
+- `--profile` 支持 `full` 与 `edge`：edge 强制 loopback MCP 和本地 Milvus Lite，LocalFS 可直接解析内容寻址帧，写入追加 outbox 且禁止 merge；热数据窗口裁剪与快照下发仍由后续任务卡完成。
+- 模型支撑文件随部署件提供，`model.safetensors` 始终外置；`QWEN_MODEL_DIR` 指向目录，安装器可在只有权重的目录中补齐支撑文件。
+
+### 5.13 Memory 服务完全独立与双路径调用（2026-11-26 追加）
+
+T21 将独立服务作为最终目标：同一 kernel wheel、schema 和部署件同时支持远端 DSH 与本地 RPent，不为 remote/local 分叉业务实现。
+
+| 路径 | 调用方式 | 数据与 embedding |
+| --- | --- | --- |
+| DSH → Memory MCP | 远端 `http(s)://<memory-host>:8765/mcp` | 独立服务器 canonical、Milvus、真实 embedding |
+| RPent → Memory MCP | 狗端 `http://127.0.0.1:8765/mcp` | 本地 canonical、Milvus Lite、本地 embedding |
+
+两条路径都必须完成实际上传、语义检索和 canonical 回读；reader/admin、只读、冻结和索引重建语义一致。Memory 服务可在没有 RPent/DSH 源码的环境中独立安装、启动、停止、升级和重建。双路径验收纳入 `make e2e`，不得用模拟传输、mock embedding 或单一客户端 smoke 代替。
+
+契约源文件位于 `memory-kernel/memory_kernel/contracts/`，包含 Episode、DSH Session 和 MCP 工具清单；根 `contracts/` 仅作镜像。这些 JSON/YAML 文件随 wheel 和源码包分发，Kernel 测试直接验证真实模型、工具注册、权限与参数一致性，因此不会依赖 RPent 的运行时代码。
+
 ## 6. 多本体协同（多机器狗，2026-11-22 追加）
 
 背景：本体从单机器狗扩展为 N 条机器狗（多智能体）。核心原则：**隔离是默认，共享走晋升，仲裁仍只在 DSH**。v2.0 的 outbox 上行 / 快照下行机制不变，仅按 N 路实例化。
