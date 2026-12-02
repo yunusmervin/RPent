@@ -7,3 +7,7 @@
 - `../third_party/`: AGFS, musl and uv binaries with attribution.
 
 Both deployment forms share the same Memory Kernel release, model directory semantics and `record_dsh_session` / `search_dsh_sessions` / `read_dsh_session` tools. DSH and RPent reach Memory only through MCP.
+
+## Real dual-path acceptance
+
+Install the local-process runtime and place `model.safetensors` in the model directory, then run `make e2e` from the repository root. In addition to the legacy T14 regression, this starts isolated full and edge runtimes with real HTTP MCP and real embedding, verifies DSH and RPent writes/search/readback, and exercises restart, backup, rebuild, read-only and freeze guards. Override `E2E_SERVICE_PYTHON` or `E2E_MODEL_DIR` when using another installed runtime or model directory.

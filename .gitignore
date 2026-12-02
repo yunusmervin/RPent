@@ -47,6 +47,7 @@ model.safetensors
 deploy/process/data/
 deploy/process/downloads/
 deploy/process/agfs-config.generated.yaml
+deploy/process/backups/
 memory-stack.tar
 dsh-memory-*.tar
 dsh-memory-*.tar.gz

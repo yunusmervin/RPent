@@ -21,6 +21,7 @@ For an RPent dog-side instance, set `MEMORY_PROFILE=edge`, a robot-specific `MEM
 ```bash
 ./status.sh
 ./stop.sh
+./backup.sh   # requires stopped services; writes data-only archive and SHA256
 ./start.sh
 ```
 

@@ -462,7 +462,7 @@ T21 将独立服务作为最终目标：同一 kernel wheel、schema 和部署�
 | DSH → Memory MCP | 远端 `http(s)://<memory-host>:8765/mcp` | 独立服务器 canonical、Milvus、真实 embedding |
 | RPent → Memory MCP | 狗端 `http://127.0.0.1:8765/mcp` | 本地 canonical、Milvus Lite、本地 embedding |
 
-两条路径都必须完成实际上传、语义检索和 canonical 回读；reader/admin、只读、冻结和索引重建语义一致。Memory 服务可在没有 RPent/DSH 源码的环境中独立安装、启动、停止、升级和重建。双路径验收纳入 `make e2e`，不得用模拟传输、mock embedding 或单一客户端 smoke 代替。
+两条路径都必须完成实际上传、语义检索和 canonical 回读；reader/admin、只读、冻结和索引重建语义一致。Memory 服务可在没有 RPent/DSH 源码的环境中独立安装、启动、停止、升级、备份和重建。双路径验收由 `tests/e2e/memory_dual_path.py` 执行并纳入 `make e2e`：驱动复制同一进程部署配置到隔离目录，full 启动 AGFS，edge 使用 LocalFS，两者均使用真实 HTTP MCP 与真实 embedding，不得用模拟传输、mock embedding 或单一客户端 smoke 代替。
 
 契约源文件位于 `memory-kernel/memory_kernel/contracts/`，包含 Episode、DSH Session 和 MCP 工具清单；根 `contracts/` 仅作镜像。这些 JSON/YAML 文件随 wheel 和源码包分发，Kernel 测试直接验证真实模型、工具注册、权限与参数一致性，因此不会依赖 RPent 的运行时代码。
 

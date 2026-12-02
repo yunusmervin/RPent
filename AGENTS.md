@@ -50,7 +50,7 @@ MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过
 | `embodiment/rpent/rpent/robots/` | 机器人框架基类与共享组件（components/） |
 | `embodiment/rpent/tests/unit_tests/` | 单元测试，含 memory contract 测试 |
 | `embodiment/rpent/docs/` | RPent Sphinx 文档与组件使用指南 |
-| `tests/e2e/` | 跨组件与双路径验收（目标目录） |
+| `tests/e2e/` | 跨组件与 DSH/RPent 真实双路径验收 |
 | `docs/memory-redesign.md` | 多模态记忆重构总体设计（本项目的单一事实来源） |
 | `docs/architecture/component-map.md` | 组件映射、生成物排除和迁移边界 |
 | `tasks/` | T0–T21 任务卡 |

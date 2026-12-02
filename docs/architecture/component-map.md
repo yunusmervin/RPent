@@ -13,7 +13,7 @@
 | 部署 | `deploy/compose`、`deploy/process`、`deploy/packaging`、`deploy/models` | Compose、本地进程、发布打包和模型支撑文件 | 只依赖组件发布产物 |
 | 第三方运行件 | `third_party/` | AGFS、musl、uv 及许可证 | 保留来源、版本和许可证 |
 | RPent 文档 | `embodiment/rpent/docs/` | RPent Sphinx 文档与组件使用指南 | 随本体组件维护 |
-| 跨组件测试 | `tests/e2e/` | T14/T15 E2E、部署 demo、双路径联调 | 可组合组件，不进入业务实现 |
+| 跨组件测试 | `tests/e2e/` | T14/T15 E2E、部署 demo、真实 embedding 双路径联调 | 可组合组件，不进入业务实现 |
 | 第三方运行件 | `third_party/` | AGFS、musl 及许可证 | 保留来源、版本和许可证 |
 
 `docs/`、`tasks/` 和 `tools/` 分别保存架构、历史任务卡与仓库级工具。根 `release.yaml` 固定组件和 embedding 兼容版本。

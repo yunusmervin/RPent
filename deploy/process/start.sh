@@ -6,6 +6,8 @@ cd "$BASE"
 set -a
 source memory.env
 set +a
+VENV_DIR="${MEMORY_VENV:-$BASE/.venv}"
+THIRD_PARTY_DIR="${THIRD_PARTY_DIR:-$BASE/../../third_party}"
 if [[ -z "${MEMORY_READER_TOKEN:-}" || -z "${MEMORY_ADMIN_TOKEN:-}" ]]; then
   echo "Missing MCP token; run ./install.sh to generate reader/admin tokens" >&2
   exit 2
@@ -71,9 +73,9 @@ trap './stop.sh' ERR
 
 if [[ "$MEMORY_PROFILE" == "full" ]]; then
   start_process agfs \
-    "$BASE/../../third_party/agfs/lib/ld-musl-x86_64.so.1" \
-    --library-path "$BASE/../../third_party/agfs/lib" \
-    "$BASE/../../third_party/agfs/bin/agfs-server" \
+    "$THIRD_PARTY_DIR/agfs/lib/ld-musl-x86_64.so.1" \
+    --library-path "$THIRD_PARTY_DIR/agfs/lib" \
+    "$THIRD_PARTY_DIR/agfs/bin/agfs-server" \
     -c "$BASE/agfs-config.generated.yaml" \
     -addr "$AGFS_HOST:$AGFS_PORT"
   for _ in $(seq 1 50); do
@@ -91,7 +93,7 @@ else
 fi
 
 embedding_command=(
-  "$BASE/.venv/bin/memory-embedding-server"
+  "$VENV_DIR/bin/memory-embedding-server"
   --host "$EMBEDDING_HOST" --port "$EMBEDDING_PORT"
   --embedding-model-path "$MODEL_DIR"
 )
@@ -107,7 +109,7 @@ wait_tcp embedding "$EMBEDDING_PORT"
 
 export MEMORY_MCP_TOKENS="reader:$MEMORY_READER_TOKEN,admin:$MEMORY_ADMIN_TOKEN"
 mcp_command=(
-  "$BASE/.venv/bin/memory-mcp-server"
+  "$VENV_DIR/bin/memory-mcp-server"
   --profile "$MEMORY_PROFILE"
   --host "$MEMORY_MCP_HOST" --port "$MEMORY_MCP_PORT"
   --memory-dir "$BASE/data/corpus" --robot "$MEMORY_ROBOT"
