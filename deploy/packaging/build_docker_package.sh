@@ -2,10 +2,15 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+VERSION=$(awk '$1 == "deployment:" {print $2}' "$ROOT/release.yaml")
 OUT="$ROOT/deploy/dist/dsh-memory-docker"
+ARCHIVE="$ROOT/deploy/dist/dsh-memory-docker-$VERSION.tar.gz"
 rm -rf "$OUT"
 mkdir -p "$OUT/images" "$ROOT/deploy/dist"
 
+if [[ -z "${MEMORY_MCP_TOKENS:-}" ]]; then
+  export MEMORY_MCP_TOKENS="reader:$(openssl rand -hex 32),admin:$(openssl rand -hex 32)"
+fi
 docker compose -f "$ROOT/deploy/compose/docker-compose.yml" build
 tar -cf - -C "$ROOT/deploy/compose" \
   --exclude='memory.env' --exclude='data' --exclude='logs' . | tar -xf - -C "$OUT"
@@ -20,8 +25,10 @@ docker save -o "$OUT/images/memory-stack.tar" \
   rpent-memory-embedding-server:latest \
   c4pt0r/agfs:latest
 
-tar -czf "$ROOT/deploy/dist/dsh-memory-docker-0.2.0.tar.gz" \
-  -C "$ROOT/deploy/dist" dsh-memory-docker
-sha256sum "$ROOT/deploy/dist/dsh-memory-docker-0.2.0.tar.gz" \
-  > "$ROOT/deploy/dist/dsh-memory-docker-0.2.0.tar.gz.sha256"
-printf 'Package: %s\n' "$ROOT/deploy/dist/dsh-memory-docker-0.2.0.tar.gz"
+cp "$ROOT/release.yaml" "$OUT/"
+tar -czf "$ARCHIVE" -C "$ROOT/deploy/dist" dsh-memory-docker
+(
+  cd "$ROOT/deploy/dist"
+  sha256sum "$(basename "$ARCHIVE")" > "$(basename "$ARCHIVE").sha256"
+)
+printf 'Package: %s\n' "$ARCHIVE"

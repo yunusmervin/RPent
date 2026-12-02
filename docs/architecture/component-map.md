@@ -16,7 +16,7 @@
 | 跨组件测试 | `tests/e2e/` | T14/T15 E2E、部署 demo、真实 embedding 双路径联调 | 可组合组件，不进入业务实现 |
 | 第三方运行件 | `third_party/` | AGFS、musl 及许可证 | 保留来源、版本和许可证 |
 
-`docs/`、`tasks/` 和 `tools/` 分别保存架构、历史任务卡与仓库级工具。根 `release.yaml` 固定组件和 embedding 兼容版本。
+`docs/`、`tasks/` 和 `tools/` 分别保存架构、历史任务卡与仓库级工具。根 `release.yaml` 固定组件和 embedding 兼容版本；根 `Makefile` 的 `test`、`lint`、`e2e`、`package` 分别执行联合测试、静态检查、真实双路径联调和进程/Docker 发布包构建。
 
 ## 两条调用路径
 

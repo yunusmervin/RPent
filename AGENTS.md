@@ -27,6 +27,8 @@
    pytest tests/unit_tests/ -k "memory or episode" -q
    ruff check .
    ```
+   根目录统一入口为 `make test`、`make lint`、`make e2e` 和 `make package`；
+   发布验收同时覆盖进程包与 Docker 包，真实 embedding 不得用 mock 代替。
 4. 一个任务卡 = 一个分支 = 一个 PR。不夹带任务卡之外的改动。
 5. 提示词文件（`robots/*/prompts/`）的任何改动必须单独成一个 commit。
 

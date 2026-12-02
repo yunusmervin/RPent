@@ -1,11 +1,15 @@
-release: memory-platform 0.1.0
+release: memory-platform 0.2.0
 
 components:
   memory-kernel: 0.2.0
   mcp-contract: 0.2.0
   rpent: 0.1.0
   dsh-integration: 0.1.0
-  deployment: 0.1.0
+  deployment: 0.2.0
+
+artifacts:
+  process: dsh-memory-process-0.2.0.tar.gz
+  docker: dsh-memory-docker-0.2.0.tar.gz
 
 embedding:
   model: Qwen3-VL-Embedding-2B@2026.10

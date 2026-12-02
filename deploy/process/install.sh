@@ -13,6 +13,15 @@ done
 
 UV="$BASE/../../third_party/uv/bin/uv"
 KERNEL_DIR="${MEMORY_KERNEL_DIR:-$BASE/../../memory-kernel}"
+KERNEL_WHEEL="${MEMORY_KERNEL_WHEEL:-}"
+if [[ -z "$KERNEL_WHEEL" && ! -f "$KERNEL_DIR/pyproject.toml" ]]; then
+  for candidate in "$KERNEL_DIR"/dist/memory_kernel-*.whl; do
+    if [[ -f "$candidate" ]]; then
+      KERNEL_WHEEL="$candidate"
+      break
+    fi
+  done
+fi
 export UV_CACHE_DIR="$BASE/.uv-cache"
 export UV_PYTHON_INSTALL_DIR="$BASE/.python"
 export UV_PYTHON_DOWNLOADS=auto
@@ -71,20 +80,31 @@ if [[ ! -x .venv/bin/python ]]; then
   "$UV" venv --python 3.11 .venv
 fi
 if ! .venv/bin/python -c 'import torch' >/dev/null 2>&1; then
-  mkdir -p downloads
   wheel='torch-2.15.0+cpu-cp311-cp311-manylinux_2_28_x86_64.whl'
-  curl -fL -C - --retry 10 --retry-all-errors --retry-delay 3 \
-    --speed-limit 1024 --speed-time 120 \
-    'https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl' \
-    -o "downloads/$wheel"
-  "$UV" pip install --python .venv/bin/python "downloads/$wheel"
+  torch_wheel="${MEMORY_TORCH_WHEEL:-$BASE/downloads/$wheel}"
+  if [[ "$torch_wheel" != /* ]]; then
+    torch_wheel="$BASE/$torch_wheel"
+  fi
+  if [[ ! -f "$torch_wheel" ]]; then
+    mkdir -p "$(dirname "$torch_wheel")"
+    curl -fL -C - --retry 10 --retry-all-errors --retry-delay 3 \
+      --speed-limit 1024 --speed-time 120 \
+      'https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl' \
+      -o "$torch_wheel"
+  fi
+  "$UV" pip install --python .venv/bin/python "$torch_wheel"
 fi
 if ! .venv/bin/python -c 'import torchvision' >/dev/null 2>&1; then
   "$UV" pip install --python .venv/bin/python \
     torchvision==0.29.2+cpu --index-url https://download.pytorch.org/whl/cpu
 fi
+if [[ -n "$KERNEL_WHEEL" ]]; then
+  KERNEL_INSTALL="$KERNEL_WHEEL[embedding]"
+else
+  KERNEL_INSTALL="$KERNEL_DIR[embedding]"
+fi
 "$UV" pip install --python .venv/bin/python \
-  -c "$KERNEL_DIR/constraints.txt" "$KERNEL_DIR[embedding]" socksio
+  -c "$KERNEL_DIR/constraints.txt" "$KERNEL_INSTALL" socksio
 
 if [[ ! -f "$MODEL_DIR/model.safetensors" ]]; then
   mkdir -p "$MODEL_DIR"

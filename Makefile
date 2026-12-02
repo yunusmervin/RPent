@@ -1,6 +1,6 @@
 PYTHON ?= $(abspath .venv/bin/python)
 UV ?= uv
-RUFF ?= ruff
+RUFF ?= $(abspath .venv/bin/ruff)
 E2E_SERVICE_PYTHON ?= $(abspath deploy/process/.venv/bin/python)
 E2E_MODEL_DIR ?= $(abspath deploy/models/Qwen3-VL-Embedding-2B)
 
@@ -22,3 +22,5 @@ e2e:
 
 package:
 	$(MAKE) -C memory-kernel package
+	deploy/packaging/build_process_package.sh
+	deploy/packaging/build_docker_package.sh

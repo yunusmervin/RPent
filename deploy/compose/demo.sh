@@ -7,6 +7,7 @@ cd "$BASE"
 set -a
 source memory.env
 set +a
+export MEMORY_MCP_TOKENS="reader:$MEMORY_READER_TOKEN,admin:$MEMORY_ADMIN_TOKEN"
 if [[ -d "$BASE/tools" ]]; then
   export MEMORY_TOOLS_DIR="$BASE/tools"
 else

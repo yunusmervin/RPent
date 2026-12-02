@@ -2,7 +2,7 @@
 
 完整的 DSH/RPent 配置与 MCP 调用说明见 [使用说明书.md](使用说明书.md)。
 
-No Docker daemon is required. AGFS and its musl runtime are included in `third_party/`; bundled uv provisions Python 3.11 and runs `uv pip`.
+No Docker daemon is required. AGFS and its musl runtime are included in `third_party/`; bundled uv provisions Python 3.11 and runs `uv pip`. Source checkouts install Memory Kernel from `memory-kernel/`; release packages install the bundled wheel without requiring RPent/DSH source. `MEMORY_TORCH_WHEEL` can reuse an existing CPU PyTorch wheel.
 
 ## Install and test
 
