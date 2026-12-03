@@ -1,6 +1,6 @@
 # MemoryPlatform 组件映射与迁移边界
 
-本文件是 T16 的当前组件清单。T0–T15 历史卡片不改写，T16–T21 已完成迁移、独立服务化和最终验收。T22 已完成五仓 submodule 基线，T23/T24 已完成同步与热窗口，T25 已完成独立数据流水线，T26 已完成 fleet 协同，T27 负责总验收，详见 [repository-split.md](repository-split.md)。
+本文件是 T16 的当前组件清单。T0–T15 历史卡片不改写，T16–T21 已完成迁移、独立服务化和最终验收。T22–T27 已完成五仓 submodule、同步、热窗口、数据流水线、fleet 协同与总验收，详见 [repository-split.md](repository-split.md)。
 
 ## 组件与依赖方向
 
