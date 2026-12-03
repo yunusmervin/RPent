@@ -1,6 +1,6 @@
 # Release packages
 
-Run `make package` from the repository root. It builds the Memory Kernel wheel and both deployment archives using the deployment version in `release.yaml`. Build outputs are written to `deploy/dist/` and are excluded from Git.
+Run `make package` from the repository root. It synchronizes contract mirrors, builds the Memory Kernel and Data Pipeline wheels and both deployment archives using the deployment version in `release.yaml`, then verifies component SHAs and archive boundaries. Build outputs are written to `deploy/dist/` and are excluded from Git.
 
 ## Local-process package
 

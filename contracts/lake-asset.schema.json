@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Memory Data Pipeline Lake Asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "sha256",
+    "source_robot",
+    "source_robots",
+    "captured_at",
+    "processing_version",
+    "annotation_status",
+    "asset_uri",
+    "media_type",
+    "raw_path",
+    "history",
+    "curated_episode"
+  ],
+  "properties": {
+    "asset_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_robot": {"type": "string", "minLength": 1},
+    "source_robots": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "processing_version": {"type": "string", "minLength": 1},
+    "annotation_status": {"enum": ["unannotated", "pre-annotated", "approved", "rejected"]},
+    "asset_uri": {"type": "string", "pattern": "^agfs://lake/"},
+    "frame_uri": {"type": ["string", "null"], "pattern": "^agfs://frames/sha256/"},
+    "media_type": {"type": "string", "minLength": 1},
+    "raw_path": {"type": "string", "minLength": 1},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "actor", "created_at", "payload_sha256"],
+        "properties": {
+          "stage": {"type": "string"},
+          "actor": {"type": "string"},
+          "created_at": {"type": "string", "format": "date-time"},
+          "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "curated_episode": {"type": "boolean"}
+  }
+}

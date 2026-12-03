@@ -22,8 +22,8 @@ if [[ -z "$KERNEL_WHEEL" && ! -f "$KERNEL_DIR/pyproject.toml" ]]; then
     fi
   done
 fi
-export UV_CACHE_DIR="$BASE/.uv-cache"
-export UV_PYTHON_INSTALL_DIR="$BASE/.python"
+export UV_CACHE_DIR="${MEMORY_UV_CACHE_DIR:-$BASE/.uv-cache}"
+export UV_PYTHON_INSTALL_DIR="${MEMORY_UV_PYTHON_INSTALL_DIR:-$BASE/.python}"
 export UV_PYTHON_DOWNLOADS=auto
 
 if [[ ! -f memory.env ]]; then

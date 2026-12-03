@@ -1,6 +1,6 @@
 # MemoryPlatform 多仓库与 submodule 设计（T22–T27 规划）
 
-状态：**T22–T26 已完成，T27 负责总验收**。四个组件目录均为 submodule，
+状态：**T22–T26 已完成，T27 总验收进行中**。四个组件目录均为 submodule，
 当前使用本地 bare remote 和相对 URL；独立组件测试、干净 clone、真实双路径、
 同步、热窗口、lake 回流、fleet 晋升/撤销和完整发布构建均已通过。本设计对应旧 T9–T12 的功能，不改写历史任务卡。
 

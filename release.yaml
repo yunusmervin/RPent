@@ -14,13 +14,13 @@ repositories:
     commit: cca9253056d1e6a78fc3a7c0a98fe07a6bcd0ffa
   rpent:
     url: ../rpent-embodiment.git
-    commit: 1a5c8b97a446230466b4a6c4813e61044f0e6c8d
+    commit: a7067b00633feacd8e39276c99b82facd49d2bc4
   dsh-integration:
     url: ../memory-dsh-integration.git
     commit: c1bbc69b601a161f38f5da9a8a18b5af7da3dd16
   data-pipeline:
     url: ../memory-data-pipeline.git
-    commit: 78443cb620bd826316df9e6035a9af3a3e6b0a59
+    commit: 16c40de68b2a3577f391f165e5b3a263992a50d0
 
 artifacts:
   process: dsh-memory-process-0.2.0.tar.gz
