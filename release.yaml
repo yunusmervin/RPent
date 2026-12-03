@@ -11,7 +11,7 @@ components:
 repositories:
   memory-kernel:
     url: ../memory-kernel.git
-    commit: 3d4968f6aaef87f429ab8a567ae0ea09a95a206f
+    commit: fe9e407562e78de4781c8bfe8340f8f062114c21
   rpent:
     url: ../rpent-embodiment.git
     commit: 1a5c8b97a446230466b4a6c4813e61044f0e6c8d
@@ -20,7 +20,7 @@ repositories:
     commit: c1bbc69b601a161f38f5da9a8a18b5af7da3dd16
   data-pipeline:
     url: ../memory-data-pipeline.git
-    commit: fd2b0dbe0c67813227985cf0236c2ec86603ddfb
+    commit: 78443cb620bd826316df9e6035a9af3a3e6b0a59
 
 artifacts:
   process: dsh-memory-process-0.2.0.tar.gz

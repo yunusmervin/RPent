@@ -27,6 +27,7 @@ for relative in (
     "_internal/agfs/frames",
     "_internal/agfs/episodes",
     "_internal/agfs/dsh-sessions",
+    "_internal/agfs/lake",
     "_internal/outbox",
 ):
     (corpus / relative).mkdir(parents=True, exist_ok=True)
@@ -69,6 +70,7 @@ replacements = {
     "__FRAMES_ROOT__": json.dumps(str(corpus / "_internal/agfs/frames")),
     "__EPISODES_ROOT__": json.dumps(str(corpus / "_internal/agfs/episodes")),
     "__DSH_SESSIONS_ROOT__": json.dumps(str(corpus / "_internal/agfs/dsh-sessions")),
+    "__LAKE_ROOT__": json.dumps(str(corpus / "_internal/agfs/lake")),
 }
 config = (base / "agfs-config.template.yaml").read_text(encoding="utf-8")
 for key, value in replacements.items():

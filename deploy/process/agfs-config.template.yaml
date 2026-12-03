@@ -23,3 +23,8 @@ plugins:
       path: /dsh-sessions
       config:
         local_dir: __DSH_SESSIONS_ROOT__
+    - name: lake
+      enabled: true
+      path: /lake
+      config:
+        local_dir: __LAKE_ROOT__
