@@ -21,6 +21,7 @@ e2e:
 	$(PYTHON) tests/e2e/memory_dual_path.py --service-python "$(E2E_SERVICE_PYTHON)" --model-dir "$(E2E_MODEL_DIR)"
 	$(PYTHON) tests/e2e/memory_sync_hot_window.py --service-python "$(E2E_SERVICE_PYTHON)" --model-dir "$(E2E_MODEL_DIR)"
 	$(PYTHON) tests/e2e/memory_data_pipeline.py --service-python "$(E2E_SERVICE_PYTHON)" --model-dir "$(E2E_MODEL_DIR)"
+	$(PYTHON) tests/e2e/memory_fleet.py --service-python "$(E2E_SERVICE_PYTHON)" --model-dir "$(E2E_MODEL_DIR)"
 
 package:
 	$(MAKE) -C memory-kernel package

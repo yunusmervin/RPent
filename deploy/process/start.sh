@@ -120,6 +120,9 @@ mcp_command=(
 if [[ "$MEMORY_PROFILE" == "full" ]]; then
   mcp_command+=(--agfs-endpoint "http://127.0.0.1:$AGFS_PORT")
 fi
+if [[ -n "${MEMORY_FLEET_ID:-}" ]]; then
+  mcp_command+=(--fleet-id "$MEMORY_FLEET_ID")
+fi
 start_process mcp "${mcp_command[@]}"
 wait_tcp mcp "$MEMORY_MCP_PORT"
 

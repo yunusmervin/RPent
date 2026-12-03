@@ -11,7 +11,7 @@ components:
 repositories:
   memory-kernel:
     url: ../memory-kernel.git
-    commit: fe9e407562e78de4781c8bfe8340f8f062114c21
+    commit: cca9253056d1e6a78fc3a7c0a98fe07a6bcd0ffa
   rpent:
     url: ../rpent-embodiment.git
     commit: 1a5c8b97a446230466b4a6c4813e61044f0e6c8d

@@ -470,7 +470,7 @@ T21 将独立服务作为最终目标：同一 kernel wheel、schema 和部署�
 
 后续功能采用 **1 个 MemoryPlatform 集成仓＋4 个组件仓**：Memory Kernel、RPent、DSH 接入和独立 Data Pipeline，通过固定 commit 的 submodule 组合。T22 负责仓库基线，T23/T24 在 Kernel 完成 outbox 同步与热窗口，T25 在独立流水线完成 lake，T26 在 Kernel 完成 fleet，T27 负责跨仓发布与总验收。
 
-T23–T26 不要求修改 RPent 生产代码或提示词：Kernel 适配既有 outbox，SAM3 走独立 HTTP，fleet 来源通过 MCP 结果返回。T22 已完成四个组件的 submodule 化，T23/T24 已完成同步与热窗口，T25 已在独立 Data Pipeline 完成 `/lake/raw`、内容寻址去重、HTTP SAM3 适配、人工审核、血缘导出和经真实 MCP 的精选回流；当前通过本地 bare remote 和相对 URL 管理。仓库职责、gitlink 规则、合入顺序和逐卡验收见 `docs/architecture/repository-split.md` 与 `tasks/T22.md`–`tasks/T27.md`。
+T23–T26 不要求修改 RPent 生产代码或提示词：Kernel 适配既有 outbox，SAM3 走独立 HTTP，fleet 来源通过 MCP 结果返回。T22 已完成四个组件的 submodule 化，T23/T24 已完成同步与热窗口，T25 已完成独立 Data Pipeline，T26 已完成 robot 私有隔离、同构经验晋升/撤销、快照内 fleet 检索及 1+N 冻结；当前通过本地 bare remote 和相对 URL 管理。仓库职责、gitlink 规则、合入顺序和逐卡验收见 `docs/architecture/repository-split.md` 与 `tasks/T22.md`–`tasks/T27.md`。
 
 ## 6. 多本体协同（多机器狗，2026-11-22 追加）
 
