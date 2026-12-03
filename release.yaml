@@ -5,7 +5,22 @@ components:
   mcp-contract: 0.2.0
   rpent: 0.1.0
   dsh-integration: 0.1.0
+  data-pipeline: 0.1.0
   deployment: 0.2.0
+
+repositories:
+  memory-kernel:
+    url: ../memory-kernel.git
+    commit: b7b6148f4efd3ec7eaa7ac5c7eac7a175af50c08
+  rpent:
+    url: ../rpent-embodiment.git
+    commit: 1a5c8b97a446230466b4a6c4813e61044f0e6c8d
+  dsh-integration:
+    url: ../memory-dsh-integration.git
+    commit: c1bbc69b601a161f38f5da9a8a18b5af7da3dd16
+  data-pipeline:
+    url: ../memory-data-pipeline.git
+    commit: fd2b0dbe0c67813227985cf0236c2ec86603ddfb
 
 artifacts:
   process: dsh-memory-process-0.2.0.tar.gz

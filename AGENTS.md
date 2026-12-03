@@ -40,10 +40,11 @@ MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过
 
 | 路径 | 作用 |
 |---|---|
-| `memory-kernel/` | 独立记忆组件：MCP、canonical、索引、embedding、冻结与部署配置 |
-| `embodiment/rpent/rpent/` | RPent 本体 Python 包 |
-| `embodiment/rpent/robots/` | 机器人插件与提示词 |
-| `integrations/dsh/` | DSH patch、writer 与远程联调 |
+| `.gitmodules` | 四个组件仓库的相对 URL 与 main 跟踪配置；发布 SHA 以 gitlink 为准 |
+| `memory-kernel/` | Memory Kernel submodule：MCP、canonical、索引、embedding、冻结与部署配置 |
+| `embodiment/rpent/` | RPent 上游/下游 fork submodule；`rpent/` 为本体包、`robots/` 为插件与提示词 |
+| `integrations/dsh/` | DSH 接入 submodule：patch、writer 与远程联调 |
+| `data-pipeline/` | 数据处理组件 submodule；T25 实现 `/lake/` 流水线 |
 | `contracts/` | `memory_kernel/contracts` 的镜像；版本化 MCP/JSON 契约，不产生运行时依赖 |
 | `deploy/` | Compose、本地进程、模型挂载和发布打包 |
 | `third_party/` | AGFS、musl、uv 二进制及许可证 |
@@ -55,10 +56,11 @@ MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过
 | `tests/e2e/` | 跨组件与 DSH/RPent 真实双路径验收 |
 | `docs/memory-redesign.md` | 多模态记忆重构总体设计（本项目的单一事实来源） |
 | `docs/architecture/component-map.md` | 组件映射、生成物排除和迁移边界 |
-| `tasks/` | T0–T27 任务卡；T22–T27 目前仅为规划 |
+| `tasks/` | T0–T27 任务卡；T22 实施中，T23–T27 为规划 |
 
-T22–T27 的五仓 submodule 方案见 `docs/architecture/repository-split.md`，尚未执行；
-当前目录仍按上述单仓库结构维护，不得把规划中的 `data-pipeline/` 当作既有组件。
+五仓 submodule 方案见 `docs/architecture/repository-split.md`。T22 已将四个组件
+目录替换为 gitlink；T23–T27 的功能不得提前写入未对应卡片。组件修改在各自
+submodule 仓库提交并合入后，再更新集成仓 gitlink 与 `release.yaml`。
 
 ## 禁止事项
 

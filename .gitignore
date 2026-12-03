@@ -43,6 +43,7 @@ dsh-cookies.txt
 .python/
 .uv-cache/
 node_modules/
+.migration/
 model.safetensors
 deploy/process/data/
 deploy/process/downloads/

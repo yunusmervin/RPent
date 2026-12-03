@@ -1,0 +1,16 @@
+[submodule "memory-kernel"]
+	path = memory-kernel
+	url = ../memory-kernel.git
+	branch = main
+[submodule "embodiment/rpent"]
+	path = embodiment/rpent
+	url = ../rpent-embodiment.git
+	branch = main
+[submodule "integrations/dsh"]
+	path = integrations/dsh
+	url = ../memory-dsh-integration.git
+	branch = main
+[submodule "data-pipeline"]
+	path = data-pipeline
+	url = ../memory-data-pipeline.git
+	branch = main
