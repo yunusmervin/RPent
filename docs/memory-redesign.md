@@ -466,6 +466,12 @@ T21 将独立服务作为最终目标：同一 kernel wheel、schema 和部署�
 
 契约源文件位于 `memory-kernel/memory_kernel/contracts/`，包含 Episode、DSH Session 和 MCP 工具清单；根 `contracts/` 仅作镜像。这些 JSON/YAML 文件随 wheel 和源码包分发，Kernel 测试直接验证真实模型、工具注册、权限与参数一致性，因此不会依赖 RPent 的运行时代码。
 
+### 5.14 五仓拆分与 T22–T27 规划（2026-12-03 追加）
+
+后续功能采用 **1 个 MemoryPlatform 集成仓＋4 个组件仓**：Memory Kernel、RPent、DSH 接入和独立 Data Pipeline，通过固定 commit 的 submodule 组合。T22 负责仓库基线，T23/T24 在 Kernel 完成 outbox 同步与热窗口，T25 在独立流水线完成 lake，T26 在 Kernel 完成 fleet，T27 负责跨仓发布与总验收。
+
+T23–T26 不要求修改 RPent 生产代码或提示词：Kernel 适配既有 outbox，SAM3 走独立 HTTP，fleet 来源通过 MCP 结果返回。该方案目前仅为设计，尚未执行 submodule 迁移；仓库职责、gitlink 规则、合入顺序和逐卡验收见 `docs/architecture/repository-split.md` 与 `tasks/T22.md`–`tasks/T27.md`。
+
 ## 6. 多本体协同（多机器狗，2026-11-22 追加）
 
 背景：本体从单机器狗扩展为 N 条机器狗（多智能体）。核心原则：**隔离是默认，共享走晋升，仲裁仍只在 DSH**。v2.0 的 outbox 上行 / 快照下行机制不变，仅按 N 路实例化。
