@@ -56,10 +56,10 @@ MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过
 | `tests/e2e/` | 跨组件与 DSH/RPent 真实双路径验收 |
 | `docs/memory-redesign.md` | 多模态记忆重构总体设计（本项目的单一事实来源） |
 | `docs/architecture/component-map.md` | 组件映射、生成物排除和迁移边界 |
-| `tasks/` | T0–T27 任务卡；T22 实施中，T23–T27 为规划 |
+| `tasks/` | T0–T27 任务卡；T22 已完成，T23–T27 按依赖开发 |
 
-五仓 submodule 方案见 `docs/architecture/repository-split.md`。T22 已将四个组件
-目录替换为 gitlink；T23–T27 的功能不得提前写入未对应卡片。组件修改在各自
+五仓 submodule 方案见 `docs/architecture/repository-split.md`。T22 已完成四个组件
+目录的 gitlink 化和干净 clone 验收；后续功能不得夹带其他卡片。组件修改在各自
 submodule 仓库提交并合入后，再更新集成仓 gitlink 与 `release.yaml`。
 
 ## 禁止事项
