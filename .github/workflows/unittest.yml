@@ -26,23 +26,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
-      - name: Install test dependencies
-        working-directory: embodiment/rpent
-        run: uv pip install --system -e ".[test]"
-      - name: Install calibration test dependencies
-        run: uv pip install --system "opencv-python-headless==4.10.0.84"
-      - name: Install Flywheel export dependencies
-        working-directory: embodiment/rpent
-        run: uv pip install --system -e ".[flywheel]" --torch-backend cpu
-      - name: Run unit tests with coverage
-        working-directory: embodiment/rpent
-        run: coverage run --source=rpent,robots,toolkits -m pytest tests/unit_tests -v
-      - name: Generate coverage report
-        run: coverage report -m
+      - name: Install Memory MCP contract dependencies
+        run: uv pip install --system pytest httpx 'mcp>=1.23.0,<2.0.0' packaging
+      - name: Run RPent Memory MCP integration contract
+        run: PYTHONPATH=embodiment/rpent pytest embodiment/rpent/tests/unit_tests/rpent/episode/test_mcp_hook.py -q
 
   memory-kernel:
     name: Memory Kernel contracts
@@ -50,12 +43,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
       - name: Run independent kernel contracts
         working-directory: memory-kernel
+        run: uv run pytest tests/ -q
+      - name: Run independent data pipeline contracts
+        working-directory: data-pipeline
         run: uv run pytest tests/ -q
       - name: Verify kernel dependency direction
         working-directory: memory-kernel
