@@ -40,15 +40,22 @@ if not marker.exists():
     )
 subprocess.run(["git", "init", "-q", str(corpus)], check=True)
 subprocess.run(["git", "-C", str(corpus), "add", "task-family", "global"], check=True)
-if subprocess.run(
-    ["git", "-C", str(corpus), "diff", "--cached", "--quiet"]
-).returncode == 1:
+if (
+    subprocess.run(["git", "-C", str(corpus), "diff", "--cached", "--quiet"]).returncode
+    == 1
+):
     subprocess.run(
         [
-            "git", "-C", str(corpus),
-            "-c", "user.name=DSH Memory",
-            "-c", "user.email=dsh-memory@example.invalid",
-            "commit", "-qm", "Initialize DSH memory corpus",
+            "git",
+            "-C",
+            str(corpus),
+            "-c",
+            "user.name=DSH Memory",
+            "-c",
+            "user.email=dsh-memory@example.invalid",
+            "commit",
+            "-qm",
+            "Initialize DSH memory corpus",
         ],
         check=True,
     )

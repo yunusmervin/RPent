@@ -56,7 +56,9 @@ async def run_smoke(url: str, token: str, reader_token: str | None) -> None:
                 await session.initialize()
                 status = await _call(session, "get_freeze_status", {})
                 session_id = f"dsh_smoke_{uuid.uuid4().hex}"
-                summary = f"DSH session smoke {session_id}: preserve the deployment checklist"
+                summary = (
+                    f"DSH session smoke {session_id}: preserve the deployment checklist"
+                )
                 record = {
                     "session_id": session_id,
                     "turn": 0,
@@ -80,9 +82,9 @@ async def run_smoke(url: str, token: str, reader_token: str | None) -> None:
                 recorded = await _call(
                     session, "record_dsh_session", {"session": record}
                 )
-                assert recorded["session_uri"].endswith(
-                    f"/{session_id}/0.json"
-                ), recorded
+                assert recorded["session_uri"].endswith(f"/{session_id}/0.json"), (
+                    recorded
+                )
                 print(f"record_dsh_session: {recorded['session_uri']}")
 
                 rebuilt = await _call(session, "rebuild_index", {})

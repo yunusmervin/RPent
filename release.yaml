@@ -13,8 +13,8 @@ repositories:
     url: ../memory-kernel.git
     commit: cca9253056d1e6a78fc3a7c0a98fe07a6bcd0ffa
   rpent:
-    url: ../rpent-embodiment.git
-    commit: a7067b00633feacd8e39276c99b82facd49d2bc4
+    url: ../RPent-core.git
+    commit: 06b0d0170e16bf7b4c6a84dc9539932de95d2a06
   dsh-integration:
     url: ../memory-dsh-integration.git
     commit: c1bbc69b601a161f38f5da9a8a18b5af7da3dd16

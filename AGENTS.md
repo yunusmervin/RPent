@@ -42,7 +42,7 @@ MemoryPlatform 采用组件边界：kernel 不依赖 RPent，RPent/DSH 仅通过
 |---|---|
 | `.gitmodules` | 四个组件仓库的相对 URL 与 main 跟踪配置；发布 SHA 以 gitlink 为准 |
 | `memory-kernel/` | Memory Kernel submodule：MCP、canonical、索引、embedding、冻结与部署配置 |
-| `embodiment/rpent/` | RPent 上游/下游 fork submodule；`rpent/` 为本体包、`robots/` 为插件与提示词 |
+| `embodiment/rpent/` | RPent-core submodule（跟踪 `RLinf/RPent` upstream）；`rpent/` 为本体包、`robots/` 为插件与提示词 |
 | `integrations/dsh/` | DSH 接入 submodule：patch、writer 与远程联调 |
 | `data-pipeline/` | 数据处理组件 submodule；T25 实现 `/lake/` 流水线 |
 | `contracts/` | `memory_kernel/contracts` 的镜像；版本化 MCP/JSON 契约，不产生运行时依赖 |
