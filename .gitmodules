@@ -4,7 +4,7 @@
 	branch = main
 [submodule "embodiment/rpent"]
 	path = embodiment/rpent
-	url = ../rpent-embodiment.git
+	url = ../RPent-core.git
 	branch = main
 [submodule "integrations/dsh"]
 	path = integrations/dsh

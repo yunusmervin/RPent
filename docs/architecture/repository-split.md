@@ -14,7 +14,7 @@ torch 与 sam3 包的环境单独验收。本设计对应旧 T9–T12 的功能�
 | --- | --- | --- | --- |
 | MemoryPlatform 集成仓 | 当前根仓库 | `.gitmodules`、部署、契约镜像、跨仓 E2E、任务卡、发布清单 | 机器人、记忆或流水线的业务实现 |
 | Memory Kernel | `memory-kernel/` | canonical、MCP、embedding、同步、热窗口、fleet、冻结 | import RPent/DSH；数据处理流水线语义 |
-| RPent | `embodiment/rpent/` | 机器人、规划器、动作原语、现有 Memory MCP 客户端钩子 | 同步、快照、fleet、lake、embedding 服务 |
+| RPent-core | `embodiment/rpent/` | 机器人、规划器、动作原语、现有 Memory MCP 客户端钩子；跟踪 `RLinf/RPent` upstream | 同步、快照、fleet、lake、embedding 服务 |
 | Memory DSH Integration | `integrations/dsh/` | DSH patch、TypeScript writer、DSH 配置与接入测试 | 记忆仲裁、同步或索引业务实现 |
 | Memory Data Pipeline | `data-pipeline/` | `/lake/`、ingest/dedup/annotate/export、血缘与精选回流 | merge、可信度、任务卡和 `episodes__*` 直写 |
 
@@ -28,7 +28,7 @@ torch 与 sam3 包的环境单独验收。本设计对应旧 T9–T12 的功能�
 MemoryPlatform/
 ├── .gitmodules
 ├── memory-kernel/          # gitlink：独立仓库、独立 pyproject
-├── embodiment/rpent/       # gitlink：RLinf/RPent 上游或其 fork
+├── embodiment/rpent/       # gitlink：RPent-core，跟踪 RLinf/RPent upstream
 ├── integrations/dsh/       # gitlink：独立 DSH 接入仓库
 ├── data-pipeline/          # gitlink：独立数据处理仓库
 ├── contracts/              # 各组件版本化契约的只读镜像

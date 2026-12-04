@@ -180,7 +180,7 @@ def _wait_for_health(compose: list[str], env: dict[str, str], timeout_s: float) 
 
 def _mock_rpent_run(run: Path, memory_root: Path, url: str, env: dict[str, str]) -> dict:
     from rpent.episode.mcp_hook import record_episode_via_mcp
-    from rpent.memory.manager import FileSystemBackend
+    from rpent.memory import MemoryManager
 
     frame = run / "agentview.png" / "00.png"
     frame.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +207,7 @@ def _mock_rpent_run(run: Path, memory_root: Path, url: str, env: dict[str, str])
     os.environ["MEMORY_MCP_TOKEN"] = ADMIN_TOKEN
     try:
         return record_episode_via_mcp(
-            FileSystemBackend(memory_root),
+            MemoryManager(memory_root),
             run_state_dir=run,
             cell_tag="mock_cell",
             robot="libero",

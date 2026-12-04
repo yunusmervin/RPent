@@ -369,7 +369,7 @@ def _write_png(path: Path) -> None:
 
 def _record_rpent_episode(runtime: Runtime) -> dict[str, Any]:
     from rpent.episode.mcp_hook import record_episode_via_mcp
-    from rpent.memory.manager import FileSystemBackend
+    from rpent.memory import MemoryManager
 
     run = runtime.base / "run"
     frame = run / "agentview.png" / "00.png"
@@ -400,7 +400,7 @@ def _record_rpent_episode(runtime: Runtime) -> dict[str, Any]:
     os.environ["MEMORY_MCP_TOKEN"] = ADMIN_TOKEN
     try:
         result = record_episode_via_mcp(
-            FileSystemBackend(runtime.base / "client-memory" / runtime.robot),
+            MemoryManager(runtime.base / "client-memory" / runtime.robot),
             run_state_dir=run,
             cell_tag=cell_tag,
             robot=runtime.robot,
