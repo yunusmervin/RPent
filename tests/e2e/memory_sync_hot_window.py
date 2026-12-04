@@ -139,7 +139,9 @@ def main() -> int:
     except (AssertionError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
         for runtime in runtimes:
             runtime.print_logs()
-        print(f"sync/hot-window E2E failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(
+            f"sync/hot-window E2E failed: {type(exc).__name__}: {exc}", file=sys.stderr
+        )
         return 1
     finally:
         for runtime in reversed(runtimes):

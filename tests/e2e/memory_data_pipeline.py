@@ -79,9 +79,7 @@ def main() -> int:
             LakeStore(root, "lake-e2e"),
             sink=sink,
             encoder=EmbeddingClient(f"http://127.0.0.1:{runtime.embedding_port}"),
-            curated_writer=McpCuratedWriter(
-                url=runtime.url, admin_token=ADMIN_TOKEN
-            ),
+            curated_writer=McpCuratedWriter(url=runtime.url, admin_token=ADMIN_TOKEN),
         )
         frame = work / "frame.png"
         _write_png(frame)
@@ -119,7 +117,9 @@ def main() -> int:
         exported = json.loads(manifest.read_text(encoding="utf-8"))
         assert exported["assets"][0]["curated_episode"] is True
         assert len(exported["stage_sha256"][asset.asset_id]) == 3
-        print("lake: dedup, isolated index, lineage, curated MCP return and search passed")
+        print(
+            "lake: dedup, isolated index, lineage, curated MCP return and search passed"
+        )
         if args.sam3_endpoint:
             from memory_data_pipeline.clients import Sam3Client
 

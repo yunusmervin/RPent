@@ -162,7 +162,9 @@ def _wait_for_health(compose: list[str], env: dict[str, str], timeout_s: float) 
                 decoded = json.loads(completed.stdout)
                 rows = decoded if isinstance(decoded, list) else [decoded]
             except json.JSONDecodeError:
-                rows = [json.loads(line) for line in completed.stdout.splitlines() if line]
+                rows = [
+                    json.loads(line) for line in completed.stdout.splitlines() if line
+                ]
             healthy = {
                 row.get("Service")
                 for row in rows
@@ -173,12 +175,20 @@ def _wait_for_health(compose: list[str], env: dict[str, str], timeout_s: float) 
                 return
         time.sleep(1)
     logs = subprocess.run(
-        [*compose, "logs", "--no-color"], cwd=ROOT, env=env, capture_output=True, text=True
+        [*compose, "logs", "--no-color"],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
     )
-    raise TimeoutError(f"compose services did not become healthy\n{logs.stdout}{logs.stderr}")
+    raise TimeoutError(
+        f"compose services did not become healthy\n{logs.stdout}{logs.stderr}"
+    )
 
 
-def _mock_rpent_run(run: Path, memory_root: Path, url: str, env: dict[str, str]) -> dict:
+def _mock_rpent_run(
+    run: Path, memory_root: Path, url: str, env: dict[str, str]
+) -> dict:
     from rpent.episode.mcp_hook import record_episode_via_mcp
     from rpent.memory import MemoryManager
 
@@ -239,7 +249,9 @@ def _mock_rpent_run(run: Path, memory_root: Path, url: str, env: dict[str, str])
 
 async def _dsh_positive_and_freeze(url: str) -> None:
     async with _session(url, READER_TOKEN) as session:
-        found = await _call(session, "search_episodes", {"query_text": "mock task", "top_k": 5})
+        found = await _call(
+            session, "search_episodes", {"query_text": "mock task", "top_k": 5}
+        )
         episodes = found.get("episodes") or []
         assert any(item["episode_id"] == EPISODE_ID for item in episodes), found
         episode = next(item for item in episodes if item["episode_id"] == EPISODE_ID)
@@ -258,14 +270,18 @@ async def _dsh_positive_and_freeze(url: str) -> None:
             session, "recall_preferences", {"topic": "mock task", "top_k": 5}
         )
         assert isinstance(preferences.get("results"), list), preferences
-        print(f"positive: recall_preferences returned {len(preferences['results'])} result(s)")
+        print(
+            f"positive: recall_preferences returned {len(preferences['results'])} result(s)"
+        )
 
     async with _session(url, ADMIN_TOKEN) as session:
         frozen = await _call(session, "freeze_version", {})
         assert frozen["status"]["frozen"], frozen
         assert frozen["status"]["manifest"]["kernel_version"]
         assert not frozen["status"]["errors"], frozen
-        print(f"freeze: kernel_version={frozen['status']['manifest']['kernel_version']}")
+        print(
+            f"freeze: kernel_version={frozen['status']['manifest']['kernel_version']}"
+        )
 
 
 def _assert_rejected(result: dict[str, Any], expected: str) -> None:
@@ -285,9 +301,7 @@ def _exercise(
     asyncio.run(_dsh_positive_and_freeze(url))
     _assert_rejected(_mock_rpent_run(run, memory_root, url, env), "frozen")
     restart_read_only()
-    _assert_rejected(
-        _mock_rpent_run(run, memory_root, url, env), "read_only_mode"
-    )
+    _assert_rejected(_mock_rpent_run(run, memory_root, url, env), "read_only_mode")
 
 
 def _prepare_local_corpus(root: Path) -> None:
@@ -345,7 +359,9 @@ class _LocalAgfsHandler(BaseHTTPRequestHandler):
             requested = urllib.parse.parse_qs(parsed.query).get("path", [""])[0]
             relative = requested.removeprefix("/frames/")
             if requested == f"/frames/{relative}":
-                path = (self.root / "_internal" / "agfs" / "frames" / relative).resolve()
+                path = (
+                    self.root / "_internal" / "agfs" / "frames" / relative
+                ).resolve()
                 if not path.is_relative_to(self.root):
                     self.send_response(403)
                     self.end_headers()
@@ -404,9 +420,7 @@ def _local_e2e(timeout_s: float) -> int:
         _prepare_local_corpus(root)
         env = os.environ.copy()
         env.update(
-            PYTHONPATH=os.pathsep.join(
-                (str(ROOT / "memory-kernel"), str(RPENT))
-            ),
+            PYTHONPATH=os.pathsep.join((str(ROOT / "memory-kernel"), str(RPENT))),
             MEMORY_MCP_TOKENS=f"reader:{READER_TOKEN},admin:{ADMIN_TOKEN}",
             MEMORY_MCP_READ_ONLY="0",
         )
@@ -501,7 +515,10 @@ def _local_e2e(timeout_s: float) -> int:
             for log in logs:
                 log.flush()
             for path in sorted(work.glob("*.log")):
-                print(f"--- {path.name} ---\n{path.read_text(errors='replace')}", file=sys.stderr)
+                print(
+                    f"--- {path.name} ---\n{path.read_text(errors='replace')}",
+                    file=sys.stderr,
+                )
             raise
         finally:
             for process in reversed(processes):
@@ -533,19 +550,22 @@ def _main() -> int:
     if args.local:
         return _local_e2e(args.startup_timeout_s)
     if shutil.which("docker") is None:
-        print("E2E blocked: docker with the compose plugin is required", file=sys.stderr)
+        print(
+            "E2E blocked: docker with the compose plugin is required", file=sys.stderr
+        )
         return 1
     port = _free_port()
     url = f"http://127.0.0.1:{port}/mcp"
     (ROOT / "logs").mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="e2e-dsh-rpent-", dir=ROOT / "logs") as name:
+    with tempfile.TemporaryDirectory(
+        prefix="e2e-dsh-rpent-", dir=ROOT / "logs"
+    ) as name:
         work = Path(name)
         run = work / "run"
         run.mkdir()
         override = work / "compose.override.yml"
         override.write_text(
-            "services:\n  memory-mcp-server:\n    volumes:\n"
-            f"      - {work}:{work}\n",
+            f"services:\n  memory-mcp-server:\n    volumes:\n      - {work}:{work}\n",
             encoding="utf-8",
         )
         project = f"rpent-memory-e2e-{os.getpid()}"
@@ -571,6 +591,7 @@ def _main() -> int:
             _bootstrap_corpus(compose, env)
             _run([*compose, "up", "--build", "-d"], env=env)
             _wait_for_health(compose, env, args.startup_timeout_s)
+
             def restart_read_only() -> None:
                 env["MEMORY_MCP_READ_ONLY"] = "1"
                 _run(
@@ -579,9 +600,7 @@ def _main() -> int:
                 )
                 _wait_for_health(compose, env, args.startup_timeout_s)
 
-            _exercise(
-                url, run, work / "memory" / "libero", env, restart_read_only
-            )
+            _exercise(url, run, work / "memory" / "libero", env, restart_read_only)
         finally:
             if not args.keep_stack:
                 env["MEMORY_MCP_READ_ONLY"] = "0"

@@ -14,10 +14,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
-    "episode.schema.json": ROOT / "memory-kernel" / "memory_kernel" / "contracts" / "episode.schema.json",
-    "dsh-session.schema.json": ROOT / "memory-kernel" / "memory_kernel" / "contracts" / "dsh-session.schema.json",
-    "mcp-tools.yaml": ROOT / "memory-kernel" / "memory_kernel" / "contracts" / "mcp-tools.yaml",
-    "lake-asset.schema.json": ROOT / "data-pipeline" / "memory_data_pipeline" / "contracts" / "lake-asset.schema.json",
+    "episode.schema.json": ROOT
+    / "memory-kernel"
+    / "memory_kernel"
+    / "contracts"
+    / "episode.schema.json",
+    "dsh-session.schema.json": ROOT
+    / "memory-kernel"
+    / "memory_kernel"
+    / "contracts"
+    / "dsh-session.schema.json",
+    "mcp-tools.yaml": ROOT
+    / "memory-kernel"
+    / "memory_kernel"
+    / "contracts"
+    / "mcp-tools.yaml",
+    "lake-asset.schema.json": ROOT
+    / "data-pipeline"
+    / "memory_data_pipeline"
+    / "contracts"
+    / "lake-asset.schema.json",
 }
 
 

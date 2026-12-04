@@ -109,9 +109,7 @@ def main() -> int:
             uri = EpisodeWriter(store).write(episode)
             sink = MilvusEpisodeSink(encoder, memory_root=root)
             sink.upsert(episode, uri)
-            assert sink.client.has_collection(
-                collection_name="episodes__fleet_e2e"
-            )
+            assert sink.client.has_collection(collection_name="episodes__fleet_e2e")
             sink.client.flush(collection_name="episodes__fleet_e2e")
             sink.close()
             clients.append(store)
@@ -138,7 +136,9 @@ def main() -> int:
                     {"query_text": "shared successful grasp", "scope": "robot"},
                 )
                 assert "episodes" in private, private
-                assert [item["episode_id"] for item in private["episodes"]] == ["episode-robot-a"]
+                assert [item["episode_id"] for item in private["episodes"]] == [
+                    "episode-robot-a"
+                ]
                 demoted = await _call(
                     session,
                     "demote_fleet",
@@ -154,7 +154,13 @@ def main() -> int:
 
         asyncio.run(verify())
         print("fleet: private isolation, real promotion/search/demote passed")
-    except (AssertionError, KeyError, RuntimeError, subprocess.TimeoutExpired, ExceptionGroup) as exc:
+    except (
+        AssertionError,
+        KeyError,
+        RuntimeError,
+        subprocess.TimeoutExpired,
+        ExceptionGroup,
+    ) as exc:
         if runtime is not None:
             runtime.print_logs()
         print(f"fleet E2E failed: {type(exc).__name__}: {exc}", file=sys.stderr)

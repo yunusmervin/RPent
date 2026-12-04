@@ -194,9 +194,7 @@ class Runtime:
         )
 
     def start(self) -> None:
-        completed = _run(
-            [str(self.base / "start.sh")], cwd=self.base, env=self.env
-        )
+        completed = _run([str(self.base / "start.sh")], cwd=self.base, env=self.env)
         print(completed.stdout, end="")
         embedding_log = (self.base / "logs" / "embedding.log").read_text(
             encoding="utf-8", errors="replace"
@@ -444,7 +442,9 @@ async def _find_episode(runtime: Runtime, episode: dict[str, Any]) -> None:
             {"query_text": episode["task_language"], "top_k": 100},
         )
         episodes = found.get("episodes") or []
-        assert any(item["episode_id"] == episode["episode_id"] for item in episodes), found
+        assert any(item["episode_id"] == episode["episode_id"] for item in episodes), (
+            found
+        )
         read = await _call(
             session, "memory_read_text_file", {"path": "global/deployment.md"}
         )
@@ -463,18 +463,22 @@ def _local_rpent(runtime: Runtime) -> None:
     runtime.backup()
     runtime.restart()
     asyncio.run(_find_episode(runtime, episode))
+
     async def rebuild() -> None:
         async with _session(runtime.url, ADMIN_TOKEN) as session:
             rebuilt = await _call(session, "rebuild_index", {})
             assert rebuilt["episodes_rebuilt"] == 1, rebuilt
+
     asyncio.run(rebuild())
     asyncio.run(_find_episode(runtime, episode))
     runtime.commit_corpus_index()
+
     async def freeze() -> None:
         async with _session(runtime.url, ADMIN_TOKEN) as session:
             frozen = await _call(session, "freeze_version", {})
             assert frozen["status"]["frozen"], frozen
             assert not frozen["status"]["errors"], frozen
+
     asyncio.run(freeze())
     rejected = _record_rpent_episode(runtime)["result"]
     assert "frozen" in json.dumps(rejected), rejected

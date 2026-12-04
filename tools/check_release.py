@@ -70,7 +70,11 @@ def main() -> None:
             ROOT / "memory-kernel" / "memory_kernel" / "contracts" / name
         ).resolve(), name
     assert (ROOT / "contracts" / "lake-asset.schema.json").read_bytes() == (
-        ROOT / "data-pipeline" / "memory_data_pipeline" / "contracts" / "lake-asset.schema.json"
+        ROOT
+        / "data-pipeline"
+        / "memory_data_pipeline"
+        / "contracts"
+        / "lake-asset.schema.json"
     ).read_bytes()
     assert list((ROOT / "memory-kernel" / "dist").glob("memory_kernel-*.whl"))
     assert list((ROOT / "data-pipeline" / "dist").glob("memory_data_pipeline-*.whl"))
