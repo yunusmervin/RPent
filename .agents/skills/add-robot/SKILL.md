@@ -7,9 +7,9 @@ description: Add an RPent robot integration or extend its Env/VLA, tool, prompt,
 
 Start with the [robot guide](../../../docs/source-en/rst_source/development/add_robot.rst)
 and [primitive guide](../../../docs/source-en/rst_source/development/add_primitive.rst).
-Read the current [RobotSpec](../../../rpent/robots/robot_spec.py),
-[registry](../../../rpent/robots/base.py), and
-[runtime helpers](../../../rpent/robots/runtime.py), then the closest existing
+Read the current [RobotSpec](../../../embodiment/rpent/rpent/robots/robot_spec.py),
+[registry](../../../embodiment/rpent/rpent/robots/base.py), and
+[runtime helpers](../../../embodiment/rpent/rpent/robots/runtime.py), then the closest existing
 robot package. The guide uses LIBERO as a worked example; select a sibling that
 fits the target's actual control, observation, and lifecycle contracts.
 

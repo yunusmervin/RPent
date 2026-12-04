@@ -1,0 +1,2 @@
+extend = "embodiment/rpent/pyproject.toml"
+extend-exclude = ["resources", "build", "dist", "models"]

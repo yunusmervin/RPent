@@ -1,0 +1,47 @@
+release: memory-platform 0.2.0
+
+components:
+  memory-kernel: 0.2.0
+  mcp-contract: 0.2.0
+  rpent: 0.1.0
+  dsh-integration: 0.1.0
+  data-pipeline: 0.1.0
+  deployment: 0.2.0
+
+repositories:
+  memory-kernel:
+    url: ../memory-kernel.git
+    commit: cca9253056d1e6a78fc3a7c0a98fe07a6bcd0ffa
+  rpent:
+    url: ../rpent-embodiment.git
+    commit: a7067b00633feacd8e39276c99b82facd49d2bc4
+  dsh-integration:
+    url: ../memory-dsh-integration.git
+    commit: c1bbc69b601a161f38f5da9a8a18b5af7da3dd16
+  data-pipeline:
+    url: ../memory-data-pipeline.git
+    commit: 16c40de68b2a3577f391f165e5b3a263992a50d0
+
+artifacts:
+  process: dsh-memory-process-0.2.0.tar.gz
+  docker: dsh-memory-docker-0.2.0.tar.gz
+
+embedding:
+  model: Qwen3-VL-Embedding-2B@2026.10
+  dimensions: 1536
+  process: independent
+  weight: external
+
+compatibility:
+  memory-kernel-minimum: 0.2.0
+  mcp-transport: streamable-http
+  memory-version-default: prod-v1
+  robot-default: dsh
+
+release-rules:
+  canonical-source: Markdown and JSON/JSONL under the robot memory root
+  derived-indexes-rebuildable: true
+  evaluation-writes-disabled: true
+  no-runtime-import-rpent: true
+  no-runtime-import-memory-kernel: true
+  no-mock-embedding-for-acceptance: true

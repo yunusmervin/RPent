@@ -99,8 +99,9 @@ After drafting, read each language on its own.
 
 ## Workflow and verification
 
-1. Inspect the owning implementation (`rpent/`, `robots/<robot>/`, configs,
-   `pyproject.toml`) to confirm every flag, config key, default, and path.
+1. Inspect the owning implementation (`embodiment/rpent/rpent/`,
+   `embodiment/rpent/robots/<robot>/`, configs, `embodiment/rpent/pyproject.toml`)
+   to confirm every flag, config key, default, and path.
 2. Preserve existing leaderboard data, reproduction matrices, anchors, and
    coming-soon entries unless explicitly asked to change them; add redirects in
    both `conf.py` files when moving pages.

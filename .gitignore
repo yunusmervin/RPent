@@ -14,6 +14,7 @@ logs/
 
 /memory/
 /resources/
+/embodiment/rpent/resources/libero/
 
 uv.lock
 
@@ -22,6 +23,7 @@ uv.lock
 docs/build/
 
 build/
+dist/
 .claude/settings.json
 .venv/
 /.codex-rpent-live/
@@ -30,3 +32,23 @@ build/
 .venv-calibration/
 
 docs/prompt.md
+
+# MemoryPlatform credentials and generated deployment state.
+memory.env
+kimi.env
+dsh-cookies.txt
+*.pid
+*.log
+.data/
+.python/
+.uv-cache/
+node_modules/
+.migration/
+model.safetensors
+deploy/process/data/
+deploy/process/downloads/
+deploy/process/agfs-config.generated.yaml
+deploy/process/backups/
+memory-stack.tar
+dsh-memory-*.tar
+dsh-memory-*.tar.gz

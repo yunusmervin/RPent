@@ -1,0 +1,110 @@
+name: rpent-memory
+
+services:
+  memory-mcp-server:
+    image: rpent-memory-memory-mcp-server:latest
+    build:
+      context: ../../memory-kernel
+    command:
+      - memory-mcp-server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8765"
+      - --memory-dir
+      - /data/corpus
+      - --robot
+      - ${MEMORY_ROBOT:-libero}
+      - --memory-version
+      - ${MEMORY_VERSION:-prod-v1}
+      - --milvus-uri
+      - /data/milvus/episodes.db
+      - --embedding-endpoint
+      - http://embedding-server:8001
+      - --agfs-endpoint
+      - http://agfs:8080
+    environment:
+      MEMORY_MCP_TOKENS: ${MEMORY_MCP_TOKENS:?Run ./install.sh to generate MEMORY_MCP_TOKENS}
+      MEMORY_MCP_READ_ONLY: ${MEMORY_MCP_READ_ONLY:-0}
+    ports:
+      - "${MEMORY_BIND_IP:-127.0.0.1}:${MEMORY_MCP_PORT:-8765}:8765"
+    volumes:
+      - corpus:/data/corpus
+      - milvus:/data/milvus
+      - mem0:/data/mem0
+      - ${MEMORY_TOOLS_DIR:-../../memory-kernel/tools}:/scripts:ro
+    depends_on:
+      milvus:
+        condition: service_healthy
+      agfs:
+        condition: service_healthy
+      embedding-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 8765), 2); s.close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  milvus:
+    image: rpent-memory-milvus:latest
+    build:
+      context: ../../memory-kernel
+    command:
+      - memory-milvus-lite
+      - --host
+      - 0.0.0.0
+      - --port
+      - "19530"
+      - --database
+      - /data/milvus/episodes.db
+    volumes:
+      - milvus:/data/milvus
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:19530/health', timeout=2)"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  agfs:
+    image: c4pt0r/agfs:latest
+    environment:
+      SKIP_FUSE_MOUNT: "true"
+    entrypoint: ["/app/agfs-server"]
+    command: ["-c", "/etc/agfs/config.yaml"]
+    volumes:
+      - corpus:/data/corpus
+      - ${AGFS_CONFIG:-./agfs-config.yaml}:/etc/agfs/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health', timeout=2)"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  embedding-server:
+    image: rpent-memory-embedding-server:latest
+    build:
+      context: ../../memory-kernel
+      dockerfile: Dockerfile.embedding
+    command: >
+      sh -c "exec memory-embedding-server --host 0.0.0.0 --port 8001
+      --agfs-endpoint http://agfs:8080 ${EMBEDDING_ARGS:---embedding-model-path /models/Qwen3-VL-Embedding-2B}"
+    environment:
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-}
+    volumes:
+      - corpus:/data/corpus:ro
+      - ${QWEN_MODEL_DIR:-../models/Qwen3-VL-Embedding-2B}:/models/Qwen3-VL-Embedding-2B:ro
+      - ${MEMORY_TOOLS_DIR:-../../memory-kernel/tools}:/scripts:ro
+    depends_on:
+      agfs:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 8001), 2); s.close()"]
+      interval: 5s
+      timeout: 2s
+      retries: 120
+
+volumes:
+  corpus:
+  milvus:
+  mem0:
