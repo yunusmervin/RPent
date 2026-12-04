@@ -33,7 +33,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
       - name: Install Memory MCP contract dependencies
-        run: uv pip install --system pytest httpx 'mcp>=1.23.0,<2.0.0' packaging
+        run: uv pip install --system pytest httpx 'mcp>=1.23.0,<2.0.0' packaging numpy
       - name: Run RPent Memory MCP integration contract
         run: PYTHONPATH=embodiment/rpent pytest embodiment/rpent/tests/unit_tests/rpent/episode/test_mcp_hook.py -q
 
